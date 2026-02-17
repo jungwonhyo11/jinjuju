@@ -36,38 +36,38 @@ const Visualizations: React.FC<Props> = ({ data }) => {
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-        <h3 className="text-sm font-bold text-slate-500 mb-4 flex items-center gap-2">
-          <div className="w-1 h-4 bg-blue-600 rounded-full"></div>
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-12">
+      <div className="bg-white p-10 rounded-2xl shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-500 mb-8 flex items-center gap-4">
+          <div className="w-2 h-6 bg-blue-600 rounded-full"></div>
           지역별 입찰 분포
         </h3>
-        <div className="h-64">
+        <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={regionData}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="name" fontSize={12} tickLine={false} axisLine={false} />
-              <YAxis fontSize={12} tickLine={false} axisLine={false} />
-              <Tooltip cursor={{ fill: '#f8fafc' }} contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
-              <Bar dataKey="value" fill="#3b82f6" radius={[4, 4, 0, 0]} barSize={30} />
+              <XAxis dataKey="name" fontSize={15} tickLine={false} axisLine={false} />
+              <YAxis fontSize={15} tickLine={false} axisLine={false} />
+              <Tooltip cursor={{ fill: '#f8fafc' }} contentStyle={{ borderRadius: '10px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
+              <Bar dataKey="value" fill="#3b82f6" radius={[6, 6, 0, 0]} barSize={40} />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-        <h3 className="text-sm font-bold text-slate-500 mb-4 flex items-center gap-2">
-           <div className="w-1 h-4 bg-emerald-600 rounded-full"></div>
+      <div className="bg-white p-10 rounded-2xl shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-500 mb-8 flex items-center gap-4">
+           <div className="w-2 h-6 bg-emerald-600 rounded-full"></div>
           입찰 vs 낙찰 비율
         </h3>
-        <div className="h-64">
+        <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
                 data={typeData}
-                innerRadius={60}
-                outerRadius={80}
-                paddingAngle={5}
+                innerRadius={75}
+                outerRadius={105}
+                paddingAngle={6}
                 dataKey="value"
               >
                 {typeData.map((entry, index) => (
@@ -75,25 +75,25 @@ const Visualizations: React.FC<Props> = ({ data }) => {
                 ))}
               </Pie>
               <Tooltip />
-              <Legend verticalAlign="bottom" height={36}/>
+              <Legend verticalAlign="bottom" height={50} wrapperStyle={{ fontSize: '15px' }}/>
             </PieChart>
           </ResponsiveContainer>
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-        <h3 className="text-sm font-bold text-slate-500 mb-4 flex items-center gap-2">
-           <div className="w-1 h-4 bg-amber-600 rounded-full"></div>
+      <div className="bg-white p-10 rounded-2xl shadow-sm border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-500 mb-8 flex items-center gap-4">
+           <div className="w-2 h-6 bg-amber-600 rounded-full"></div>
           금액대별 분포
         </h3>
-        <div className="h-64">
+        <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={priceData} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" horizontal={false} />
               <XAxis type="number" hide />
-              <YAxis dataKey="name" type="category" fontSize={12} width={70} />
+              <YAxis dataKey="name" type="category" fontSize={15} width={100} />
               <Tooltip />
-              <Bar dataKey="value" fill="#f59e0b" radius={[0, 4, 4, 0]} />
+              <Bar dataKey="value" fill="#f59e0b" radius={[0, 6, 6, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
