@@ -1,8 +1,8 @@
 
 import { BidItem } from "../types";
 
-// 제공된 G2B API 인증키
-const SERVICE_KEY_DECODED = "+CGXXisIUK5o9/ZHheSjOGlCee9ZqUNJOFC1yqthBImDbbRbYFC1CpqSB7zrJDJb4g/qFtLJXGOR1oDrfdLq4w==";
+// G2B API 인증키 — 환경변수 G2B_API_KEY(.env.local)에서 읽음. 키를 코드에 하드코딩하지 마세요.
+const SERVICE_KEY_DECODED = process.env.G2B_API_KEY || "";
 
 // API 엔드포인트
 const BASE_URL_BID = "https://apis.data.go.kr/1230000/BidPublicInfoService02";
@@ -146,6 +146,9 @@ const fetchWithProxyFallback = async (url: string) => {
 
 // [Update] 기관명(orgName) 파라미터 추가
 const fetchG2BRaw = async (startDate: string, endDate: string, numOfRows: number, orgName?: string) => {
+  if (!SERVICE_KEY_DECODED) {
+    throw new Error("G2B_API_KEY 환경변수가 비어 있습니다. .env.local에 공공데이터포털 일반 인증키(Decoding) 값을 설정하세요.");
+  }
   const encodedKey = encodeURIComponent(SERVICE_KEY_DECODED);
   
   // 기관명 필터링 파라미터 추가 (instNm)
